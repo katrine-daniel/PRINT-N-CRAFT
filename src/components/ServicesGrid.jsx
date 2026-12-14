@@ -121,7 +121,7 @@ const categoryColors = {
 
 const defaultColors = categoryColors['Signage'];
 
-export default function ServicesGrid({ onSelectService, onOpenEstimate }) {
+export default function ServicesGrid({ onSelectService }) {
   const [mainTab, setMainTab] = useState('services'); // 'services' | 'clients'
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
