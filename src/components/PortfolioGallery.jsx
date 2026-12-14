@@ -40,9 +40,7 @@ export default function PortfolioGallery() {
             >
               <img
                 src={getAssetUrl(project.image)}
-                alt={project.title}
-                width="1024"
-                height="1024"
+                alt={project.client ? `${project.title} for ${project.client}` : project.title}
                 loading="lazy"
                 className="img-zoom aspect-[4/3] h-full w-full object-cover md:aspect-auto"
               />

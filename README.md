@@ -43,7 +43,7 @@ src/
 ├── components/             # Navbar, Hero, ServicesGrid, PortfolioGallery, WhyChooseUs, FeaturedProducts, ...
 ├── data/                   # Services, rate card, clients, portfolio and contact details
 └── utils/assetHelper.js    # Resolves public assets against the deploy base path
-public/                     # Images and PDFs served as-is
+public/                     # PDFs, logo and work/ (real project photos, WebP)
 ```
 
 Content (services, prices, clients) lives in `src/data/`, so it can be updated without touching components. Phone numbers, email and WhatsApp numbers are in `src/data/contactData.js`: change them there and every button and link follows.

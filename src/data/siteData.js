@@ -78,33 +78,33 @@ export const principles = [
 export const serviceCategories = [
   {
     name: 'Signage',
-    image: 'ss_letters.png',
+    image: 'work/detailing-devils-led-sign.webp',
     desc: '3D LED and acrylic letters, glow sign boards, neon, flange and SS signs.',
   },
   {
     name: 'Printing',
-    image: 'led_channel.png',
+    image: 'work/affinity-salon-glass-vinyl.webp',
     desc: 'Flex, vinyl, UV, sunboard, one-way vision and canvas prints.',
   },
   {
     name: 'Cutting',
-    image: 'cnc_wood.png',
+    image: 'work/cnc-router-jali.webp',
     desc: 'Laser cutting and engraving, CNC routing and MDF, PVC and HDHMR jali.',
   },
   {
     name: 'Architecture',
-    image: 'acp_store.png',
+    image: 'work/shopfront-acp-led-boards.webp',
     desc: 'ACP cladding and complete storefront facades.',
   },
   {
     name: 'Gifts & Office',
-    image: 'custom_gifts.png',
-    desc: 'Visiting cards, name plates and customised corporate gifts.',
+    image: 'work/sapna-makeover-logo-sign.webp',
+    desc: 'Office and logo signs, name plates, visiting cards and corporate gifts.',
   },
   {
     name: 'Readymade',
-    image: 'hero_banner.png',
-    desc: 'Roll-up standies in standard event sizes, ready to ship.',
+    image: 'work/cashify-selfie-standee.webp',
+    desc: 'Roll-up, two-way and selfie standees for events and launches.',
   },
 ];
 

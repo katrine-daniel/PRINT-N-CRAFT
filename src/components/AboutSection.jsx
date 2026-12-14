@@ -25,14 +25,14 @@ export default function AboutSection() {
       <div className="container-site">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="relative order-2 lg:order-1">
-            <div className="overflow-hidden rounded-card border border-line bg-white p-6 sm:p-10">
+            <div className="overflow-hidden rounded-card bg-sand shadow-soft">
               <img
-                src={getAssetUrl('clean_artisan_hero.jpg')}
-                alt="Illustration of the Print N Craft team printing, cutting and assembling signs in the workshop"
-                width="1024"
-                height="682"
+                src={getAssetUrl('work/cafe-by-fiano-storefront.webp')}
+                alt="Cafe by Fiano storefront at dusk with its lit sign by Print N Craft"
+                width="1000"
+                height="459"
                 loading="lazy"
-                className="w-full"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
               />
             </div>
             <div className="absolute -bottom-6 right-4 max-w-[17rem] rounded-2xl bg-ink p-5 text-white shadow-lift sm:right-8">

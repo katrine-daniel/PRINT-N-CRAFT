@@ -84,29 +84,29 @@ export default function Hero({ onOpenEstimate }) {
           <div className="relative mx-auto grid max-w-xl grid-cols-6 grid-rows-6 gap-3 sm:gap-4 lg:ml-auto lg:mr-0">
             <figure className="col-span-4 row-span-6 overflow-hidden rounded-card bg-sand shadow-lift">
               <img
-                src={getAssetUrl('led_channel.png')}
-                alt="Illuminated 3D channel-letter sign on a shop front at dusk"
-                width="1024"
-                height="1024"
+                src={getAssetUrl('work/cafe-by-fiano-sign.webp')}
+                alt="Pink acrylic LED sign for Cafe by Fiano, made by Print N Craft"
+                width="1000"
+                height="835"
                 fetchPriority="high"
                 className="aspect-[4/5] h-full w-full object-cover"
               />
             </figure>
             <figure className="col-span-2 row-span-3 overflow-hidden rounded-card bg-sand shadow-soft">
               <img
-                src={getAssetUrl('ss_letters.png')}
-                alt="Backlit gold stainless-steel letters on a stone reception wall"
-                width="1024"
-                height="1024"
+                src={getAssetUrl('work/neon-sign.webp')}
+                alt="LED neon sign of pencils and brushes in a shop window"
+                width="460"
+                height="1000"
                 className="h-full w-full object-cover"
               />
             </figure>
             <figure className="col-span-2 row-span-3 overflow-hidden rounded-card bg-sand shadow-soft">
               <img
-                src={getAssetUrl('custom_gifts.png')}
-                alt="Branded mugs, T-shirt, crystal awards and keychains"
-                width="1024"
-                height="1024"
+                src={getAssetUrl('work/sapna-makeover-logo-sign.webp')}
+                alt="Round acrylic logo sign for Sapna Makeover on a lit salon wall"
+                width="750"
+                height="1000"
                 className="h-full w-full object-cover"
               />
             </figure>
