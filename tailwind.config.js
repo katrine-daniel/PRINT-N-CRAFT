@@ -1,29 +1,38 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        brand: {
-          dark: "#0F172A",      // 1. Dark Slate (Text & Structure)
-          cyan: "#0284C7",      // 2. Royal Cyan Blue (Primary Accent)
-          magenta: "#E11D48",   // 3. Crisp Crimson Magenta (Secondary Accent)
-          surface: "#F8FAFC",   // Light Gray Off-white section background
-          border: "#E2E8F0",    // Crisp light border
-        }
+        paper: '#FAF9F6', // page background
+        sand: '#F0ECE5', // secondary background
+        ink: {
+          DEFAULT: '#202020', // primary text and dark sections
+          soft: '#4A4743', // body copy
+          muted: '#7A756E', // captions and labels
+        },
+        accent: {
+          DEFAULT: '#F47738', // calls to action and highlights
+          dark: '#D9622A', // hover / pressed state of accent
+          soft: '#FDE9DE', // tinted backgrounds
+        },
+        line: '#E4DED4', // hairline borders on paper and sand
       },
       fontFamily: {
-        sans: ['Outfit', 'Inter', 'sans-serif'],
+        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        card: '1.25rem',
       },
       boxShadow: {
-        'clean': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
-        'clean-md': '0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
-        'clean-lg': '0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.03)',
-      }
+        soft: '0 1px 2px rgba(32, 32, 32, 0.04), 0 8px 24px -12px rgba(32, 32, 32, 0.12)',
+        lift: '0 2px 4px rgba(32, 32, 32, 0.04), 0 18px 40px -18px rgba(32, 32, 32, 0.25)',
+      },
+      maxWidth: {
+        site: '80rem',
+      },
     },
   },
   plugins: [],
-}
+};

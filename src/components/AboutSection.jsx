@@ -1,115 +1,92 @@
 import React from 'react';
-import { Calendar, Zap, Users, Check, MapPin, ShieldCheck } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+import { getAssetUrl } from '../utils/assetHelper';
+import { address, principles } from '../data/siteData';
+import { Reveal } from './ui';
+
+const highlights = [
+  {
+    title: 'Established in 2012',
+    text: 'Print N Craft has been providing high-quality branding and printing services for over a decade. Located in the heart of Gurugram, we have grown into a one-stop shop for all printing needs.',
+  },
+  {
+    title: 'End-to-end solutions',
+    text: 'Branding, flex and vinyl print, laser cutting, 3D printing, CNC router carving, ACP cladding, stainless-steel signs, LED neon signage and customised corporate gifts, all under one roof.',
+  },
+  {
+    title: 'Client-centric commitment',
+    text: 'Our experienced team works closely with you to understand your exact vision, with competitive pricing, rapid turnaround and precision manufacturing.',
+  },
+];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 bg-slate-50 relative border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-cyan px-3 py-1 rounded-full bg-slate-200/60">
-            About Print N Craft
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-            Gurugram's Premier Branding & Printing Hub Since 2012
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Delivering high-precision branding solutions, illuminated signages, 3D laser cuts, and custom corporate products with uncompromised quality.
-          </p>
+    <section id="about" className="section">
+      <div className="container-site">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal className="relative order-2 lg:order-1">
+            <div className="overflow-hidden rounded-card bg-sand shadow-soft">
+              <img
+                src={getAssetUrl('work/cafe-by-fiano-storefront.webp')}
+                alt="Cafe by Fiano storefront at dusk with its lit sign by Print N Craft"
+                width="1000"
+                height="459"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
+              />
+            </div>
+            <div className="absolute -bottom-6 right-4 max-w-[17rem] rounded-2xl bg-ink p-5 text-white shadow-lift sm:right-8">
+              <p className="flex items-start gap-2 text-sm leading-snug">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>
+                  <span className="font-semibold">{address.line1}</span>, {address.line2}
+                </span>
+              </p>
+              <a
+                href={address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-sm font-semibold text-accent hover:underline"
+              >
+                Open in Google Maps →
+              </a>
+            </div>
+          </Reveal>
+
+          <div className="order-1 lg:order-2">
+            <Reveal>
+              <span className="eyebrow">About us</span>
+              <h2 className="mt-4 text-3xl font-bold leading-[1.15] sm:text-4xl lg:text-[2.75rem]">
+                Gurugram&apos;s branding and printing workshop since 2012
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
+                High-precision branding, illuminated signage, 3D laser cuts and custom corporate products, made with
+                uncompromising quality.
+              </p>
+            </Reveal>
+
+            <dl className="mt-10 space-y-7">
+              {highlights.map((item, index) => (
+                <Reveal key={item.title} delay={index * 80} className="flex gap-5">
+                  <span className="font-display text-sm font-bold text-accent">{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <dt className="font-display text-lg font-bold text-ink">{item.title}</dt>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-ink-soft sm:text-[15px]">{item.text}</dd>
+                  </div>
+                </Reveal>
+              ))}
+            </dl>
+          </div>
         </div>
 
-        {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Left Cards */}
-          <div className="lg:col-span-6 space-y-4">
-            
-            <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-brand-cyan transition-all duration-300 group">
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-xl bg-cyan-50 text-brand-cyan shrink-0 border border-cyan-100 group-hover:bg-brand-cyan group-hover:text-white transition-colors">
-                  <Calendar className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-cyan transition-colors">Established in 2012</h3>
-                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    Print n Craft has been providing high-quality branding and printing services for over a decade. Located in the heart of Gurugram, we have grown to become a comprehensive one-stop-shop for all printing needs.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-brand-magenta transition-all duration-300 group">
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-xl bg-rose-50 text-brand-magenta shrink-0 border border-rose-100 group-hover:bg-brand-magenta group-hover:text-white transition-colors">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-magenta transition-colors">End-to-End Solutions</h3>
-                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    We specialize in branding, flex print, vinyl print, laser cutting, 3D printing, CNC router carving, ACP cladding, stainless steel signs, LED neon signages, and customized corporate gifts under one roof.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-slate-900 transition-all duration-300 group">
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-xl bg-slate-100 text-slate-900 shrink-0 border border-slate-200 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-                  <Users className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-slate-900 transition-colors">Client-Centric Commitment</h3>
-                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    Our team of experienced professionals works closely with clients to understand their exact vision, offering competitive pricing, rapid turnaround times, and precision manufacturing.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Highlights */}
-          <div className="lg:col-span-6">
-            <div className="p-8 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-clean-lg relative overflow-hidden">
-              
-              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-cyan/5 rounded-full blur-2xl pointer-events-none"></div>
-
-              <h3 className="text-xl font-bold text-slate-900 mb-5 flex items-center space-x-2">
-                <ShieldCheck className="w-5 h-5 text-brand-cyan" />
-                <span>Why Choose Print N Craft?</span>
-              </h3>
-              
-              <div className="space-y-4">
-                {[
-                  { title: 'State-of-the-Art Technology', desc: 'CO2 & Fiber lasers, high-precision CNC routers, eco-solvent printers & LED assembly.' },
-                  { title: 'Vibrant & Long-Lasting Quality', desc: 'Heavy-duty weather-resistant materials for outdoor longevity under sun & rain.' },
-                  { title: 'Tailored Branding Solutions', desc: 'From initial design to site measurement, fabrication, and on-site installation.' },
-                  { title: 'Competitive Pricing', desc: 'Transparent wholesale rates with zero hidden charges and flexible bulk discounts.' }
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start space-x-3 group">
-                    <div className="w-5 h-5 rounded-full bg-cyan-50 text-brand-cyan flex items-center justify-center shrink-0 mt-0.5 font-bold border border-cyan-200 group-hover:bg-brand-cyan group-hover:text-white transition-colors">
-                      <Check className="w-3.5 h-3.5" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-slate-900">{item.title}</h4>
-                      <p className="text-[11px] text-slate-500 mt-0.5">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Address */}
-              <div className="mt-6 pt-6 border-t border-slate-100 flex items-center space-x-3 bg-slate-50/80 p-3 rounded-xl border border-slate-200/60">
-                <MapPin className="w-5 h-5 text-brand-cyan shrink-0" />
-                <p className="text-xs text-slate-600">
-                  <strong className="text-slate-900">Shop No 101, Village Badshahpur</strong>, near Deewan Palace, Gurugram, Tikli, Haryana 122101
-                </p>
-              </div>
-
-            </div>
-          </div>
-
+        {/* Vision, mission and values */}
+        <div className="mt-24 grid gap-5 md:grid-cols-3">
+          {principles.map((item, index) => (
+            <Reveal key={item.title} delay={index * 90} className="rounded-card bg-sand p-7 sm:p-8">
+              <h3 className="text-xl font-bold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{item.text}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

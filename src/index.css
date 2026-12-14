@@ -5,40 +5,168 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
   }
+
   body {
-    @apply bg-white text-slate-900 font-sans antialiased selection:bg-brand-cyan selection:text-white;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper;
   }
 }
 
-.minimal-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
-  transition: all 0.25s ease-in-out;
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-6 bg-accent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition duration-200 ease-out active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-[0_8px_20px_-10px_rgba(244,119,56,0.9)] hover:bg-accent-dark hover:-translate-y-0.5;
+  }
+
+  .btn-dark {
+    @apply btn bg-ink text-white hover:bg-black hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border border-ink/15 bg-white text-ink hover:border-ink hover:-translate-y-0.5;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-muted transition focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15;
+  }
+
+  .field-label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-soft;
+  }
+
+  .img-zoom {
+    @apply transition-transform duration-700 ease-out will-change-transform;
+  }
+
+  .group:hover .img-zoom {
+    transform: scale(1.05);
+  }
 }
 
-.minimal-card:hover {
-  border-color: #0284C7;
-  box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.12);
-  transform: translateY(-2px);
+/* Entrance animation: elements start slightly lowered and fade in once on screen. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.minimal-pill {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide;
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
-/* Custom Clean Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .img-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .group:hover .img-zoom {
+    transform: none;
+  }
 }
-::-webkit-scrollbar-track {
-  background: #F8FAFC;
+
+/* Client name ticker */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 4px;
+
+.marquee-track {
+  animation: marquee 45s linear infinite;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #0284C7;
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+
+  .marquee-track > ul[aria-hidden='true'] {
+    display: none;
+  }
+
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    padding-left: 1.25rem;
+    row-gap: 1.5rem;
+  }
+}
+
+/* Service modal entrance */
+.modal-panel {
+  animation: modal-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-panel {
+    animation: none;
+  }
 }

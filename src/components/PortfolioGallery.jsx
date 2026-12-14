@@ -1,82 +1,69 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { getAssetUrl } from '../utils/assetHelper';
+import { Reveal, SectionHeader } from './ui';
+
+// Grid placement per position, so the gallery reads as a composed layout rather than equal tiles.
+const layout = [
+  'md:col-span-2 lg:col-span-2 lg:row-span-2',
+  'lg:col-span-2',
+  '',
+  '',
+  'lg:col-span-2',
+  'md:col-span-2 lg:col-span-2',
+];
 
 export default function PortfolioGallery() {
-  const [activeTab, setActiveTab] = useState('All');
-
-  const categories = ['All', 'Neon Signages', 'SS Sign Board', 'ACP & Facade', 'Laser & CNC', 'Custom Gifts'];
-
-  const filteredItems = portfolioData.filter(item =>
-    activeTab === 'All' || item.category === activeTab
-  );
-
   return (
-    <section id="portfolio" className="py-24 bg-white relative border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="work" className="section bg-sand">
+      <div className="container-site">
+        <SectionHeader
+          eyebrow="Our work"
+          title="Made in our workshop, installed across NCR"
+          intro="A selection of signage, facades, interiors and gifting we have produced for cafés, retail stores, offices and hotels."
+          action={
+            <a href="#contact" className="btn-outline shrink-0 self-start md:self-auto">
+              Start your project
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          }
+        />
 
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-magenta px-3 py-1 rounded-full bg-rose-50 border border-rose-100">
-            Work Showcase
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-            Our Featured Craftsmanship
-          </h2>
-          <p className="text-slate-600 text-sm mt-2">
-            A glimpse into custom neon installations, 3D channel letters, architectural cladding & corporate merchandise.
-          </p>
-        </div>
-
-        {/* Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveTab(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === cat
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900'
-                }`}
+        <div className="grid gap-4 sm:gap-5 md:auto-rows-[15rem] md:grid-cols-2 lg:auto-rows-[16rem] lg:grid-cols-4">
+          {portfolioData.map((project, index) => (
+            <Reveal
+              key={project.id}
+              as="figure"
+              delay={(index % 3) * 80}
+              className={`group relative overflow-hidden rounded-card bg-ink ${layout[index] || ''}`}
             >
-              {cat}
-            </button>
+              <img
+                src={getAssetUrl(project.image)}
+                alt={project.client ? `${project.title} for ${project.client}` : project.title}
+                loading="lazy"
+                className="img-zoom aspect-[4/3] h-full w-full object-cover md:aspect-auto"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" aria-hidden="true" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                  {project.category}
+                </span>
+                <span className="mt-3 block font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                  {project.title}
+                </span>
+                <span className="mt-1 block text-sm text-white/70">{project.client}</span>
+                <span className="mt-3 flex flex-wrap gap-1.5 transition duration-300 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="rounded-md bg-black/35 px-2 py-0.5 text-[11px] text-white/85">
+                      {tag}
+                    </span>
+                  ))}
+                </span>
+              </figcaption>
+            </Reveal>
           ))}
         </div>
-
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => (
-            <div
-              key={item.id}
-              className="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-cyan hover:shadow-clean-md transition-all duration-300 group flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 text-brand-cyan border border-sky-100">
-                    {item.category}
-                  </span>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Completed Project</span>
-                </div>
-
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-cyan transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-slate-500 mt-1 font-medium">
-                  Client: <span className="text-slate-800 font-semibold">{item.client}</span>
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 mt-5 pt-3 border-t border-slate-200/80">
-                {item.tags.map((tag, idx) => (
-                  <span key={idx} className="text-[10px] px-2 py-0.5 rounded-md bg-white text-slate-600 border border-slate-200 font-medium">
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
       </div>
     </section>
   );
