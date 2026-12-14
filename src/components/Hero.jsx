@@ -81,37 +81,19 @@ export default function Hero({ onOpenEstimate }) {
 
         {/* Image composition */}
         <div className="relative lg:col-span-6 xl:col-span-6">
-          <div className="relative mx-auto grid max-w-xl grid-cols-6 grid-rows-6 gap-3 sm:gap-4 lg:ml-auto lg:mr-0">
-            <figure className="col-span-4 row-span-6 overflow-hidden rounded-card bg-sand shadow-lift">
+          <div className="relative mx-auto max-w-2xl lg:ml-auto lg:mr-0">
+            <figure className="overflow-hidden rounded-card border border-line bg-white p-4 shadow-lift sm:p-6">
               <img
-                src={getAssetUrl('work/cafe-by-fiano-sign.webp')}
-                alt="Pink acrylic LED sign for Cafe by Fiano, made by Print N Craft"
-                width="1000"
-                height="835"
+                src={getAssetUrl('clean_artisan_hero.jpg')}
+                alt="The Print N Craft team printing, cutting, heat-pressing and packing orders in the workshop"
+                width="1024"
+                height="682"
                 fetchPriority="high"
-                className="aspect-[4/5] h-full w-full object-cover"
-              />
-            </figure>
-            <figure className="col-span-2 row-span-3 overflow-hidden rounded-card bg-sand shadow-soft">
-              <img
-                src={getAssetUrl('work/neon-sign.webp')}
-                alt="LED neon sign of pencils and brushes in a shop window"
-                width="460"
-                height="1000"
-                className="h-full w-full object-cover"
-              />
-            </figure>
-            <figure className="col-span-2 row-span-3 overflow-hidden rounded-card bg-sand shadow-soft">
-              <img
-                src={getAssetUrl('work/sapna-makeover-logo-sign.webp')}
-                alt="Round acrylic logo sign for Sapna Makeover on a lit salon wall"
-                width="750"
-                height="1000"
-                className="h-full w-full object-cover"
+                className="h-auto w-full"
               />
             </figure>
 
-            <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-lift sm:left-6">
+            <div className="mt-4 flex w-fit items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-lift sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft font-display text-sm font-extrabold text-accent">
                 {servicesData.length}
               </span>
