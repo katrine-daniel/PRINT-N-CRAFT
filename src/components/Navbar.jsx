@@ -118,7 +118,10 @@ export default function Navbar({ onOpenEstimate }) {
           {/* Mobile Menu Button */}
           <div className="flex items-center space-x-2 lg:hidden">
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
               className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
