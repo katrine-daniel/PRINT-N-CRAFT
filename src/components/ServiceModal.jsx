@@ -1,17 +1,23 @@
 import React, { useEffect } from 'react';
-import { X, CheckCircle2, MessageSquare, PhoneCall, Layers, ShieldCheck, Zap, ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Phone, X } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetHelper';
 import { contact, telHref, whatsappHref } from '../data/contactData';
+import { WhatsAppIcon } from './ui';
 
 export default function ServiceModal({ service, onClose, onOpenEstimate }) {
-  // Close with the Escape key while the modal is open.
+  // Close with the Escape key, and stop the page behind from scrolling, while the modal is open.
   useEffect(() => {
     if (!service) return undefined;
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [service, onClose]);
 
   if (!service) return null;
@@ -20,7 +26,7 @@ export default function ServiceModal({ service, onClose, onOpenEstimate }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={service.title}
@@ -29,122 +35,94 @@ export default function ServiceModal({ service, onClose, onOpenEstimate }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-clean-lg relative p-6 sm:p-8">
-        
-        {/* Close Button */}
+      <div className="modal-panel relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[1.75rem] bg-paper shadow-lift sm:rounded-[1.75rem]">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-all z-10"
+          className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-soft transition hover:bg-white"
         >
-          <X className="w-5 h-5" />
+          <X className="h-5 w-5" />
         </button>
 
-        {/* Modal Header */}
-        <div className="flex items-start space-x-4 mb-4">
-          <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-brand-cyan shrink-0">
-            <Zap className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-brand-cyan px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-100">
-              {service.category} Specialization
-            </span>
-            <h3 className="text-2xl font-black text-slate-900 mt-1">
-              {service.title}
-            </h3>
-            <p className="text-xs text-brand-magenta font-semibold mt-0.5">{service.tagline}</p>
-          </div>
-        </div>
-
-        {/* Service Image Banner */}
         {service.image && (
-          <div className="mb-4 rounded-2xl overflow-hidden border border-slate-200 max-h-48 bg-slate-100">
-            <img 
-              src={getAssetUrl(service.image)} 
-              alt={service.title}
-              className="w-full h-48 object-cover" 
-            />
-          </div>
+          <img
+            src={getAssetUrl(service.image)}
+            alt=""
+            width="1024"
+            height="1024"
+            className="aspect-[16/8] w-full object-cover"
+          />
         )}
 
-        {/* Description */}
-        <div className="space-y-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-          <p className="text-slate-800 text-sm leading-relaxed">{service.fullDesc}</p>
-
-          {/* Key Features */}
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center space-x-2">
-              <ShieldCheck className="w-4 h-4 text-brand-cyan" />
-              <span>Key Technical Highlights</span>
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {service.features.map((feat, idx) => (
-                <div key={idx} className="flex items-start space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
-                  <span className="text-slate-700">{feat}</span>
-                </div>
-              ))}
-            </div>
+        <div className="p-6 sm:p-10">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">{service.category}</span>
+            <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent-dark">
+              {service.badge}
+            </span>
           </div>
+          <h3 className="mt-3 text-2xl font-extrabold leading-tight sm:text-3xl">{service.title}</h3>
+          <p className="mt-2 text-base text-ink-soft">{service.tagline}</p>
 
-          {/* Materials */}
-          <div>
-            <h4 className="text-xs font-bold text-slate-900 mb-2 flex items-center space-x-1.5">
-              <Layers className="w-4 h-4 text-brand-magenta" />
-              <span>Available Material Options & Substrates</span>
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {service.materials.map((mat, i) => (
-                <span key={i} className="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
-                  {mat}
-                </span>
-              ))}
-            </div>
-          </div>
+          <p className="mt-6 text-[15px] leading-relaxed text-ink">{service.fullDesc}</p>
 
-          {/* Price Box */}
-          <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-between">
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Estimated Standard Rate</span>
-              <p className="text-lg font-black text-slate-900">
-                ₹{service.estimatedRatePerSqFt} <span className="text-xs text-slate-500 font-normal">/ sq. ft. approx</span>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">Key highlights</h4>
+              <ul className="mt-4 space-y-3">
+                {service.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5 text-sm text-ink">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">Materials &amp; substrates</h4>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {service.materials.map((material) => (
+                  <li key={material} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink">
+                    {material}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-sand p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-ink-muted">Estimated standard rate</p>
+              <p className="font-display text-2xl font-extrabold">
+                ₹{service.estimatedRatePerSqFt.toLocaleString('en-IN')}
+                <span className="ml-1 text-sm font-medium text-ink-muted">/ sq.ft approx</span>
               </p>
             </div>
             <button
+              type="button"
               onClick={() => {
                 onClose();
                 onOpenEstimate(service.id);
               }}
-              className="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-brand-cyan transition-all flex items-center space-x-1"
+              className="btn-outline !py-3"
             >
-              <span>Calculate Total Cost</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Calculate total cost
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href={whatsappHref(whatsappMsg)} target="_blank" rel="noopener noreferrer" className="btn-primary flex-1">
+              <WhatsAppIcon className="h-4 w-4" />
+              Enquire on WhatsApp
+            </a>
+            <a href={telHref(contact.primaryPhone)} className="btn-outline">
+              <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+              Call {contact.primaryPhone}
+            </a>
+          </div>
         </div>
-
-        {/* Action Buttons */}
-        <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
-          <a
-            href={whatsappHref(whatsappMsg)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-sm"
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span>Inquire via WhatsApp</span>
-          </a>
-          <a
-            href={telHref(contact.primaryPhone)}
-            className="w-full sm:w-auto py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center space-x-2 transition-all"
-          >
-            <PhoneCall className="w-4 h-4 text-brand-cyan" />
-            <span>Call {contact.primaryPhone}</span>
-          </a>
-        </div>
-
       </div>
     </div>
   );

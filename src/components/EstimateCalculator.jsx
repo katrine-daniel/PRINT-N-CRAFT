@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { servicesData } from '../data/servicesData';
-import { MessageSquare } from 'lucide-react';
 import { whatsappHref } from '../data/contactData';
+import { Reveal, SectionHeader, WhatsAppIcon } from './ui';
 
 export default function EstimateCalculator({ preselectedServiceId }) {
   const [selectedServiceId, setSelectedServiceId] = useState(preselectedServiceId || servicesData[0].id);
@@ -49,168 +49,154 @@ Please share official formal quote & timeline.`;
     return whatsappHref(text);
   };
 
+  const addOns = [
+    { id: 'led', label: 'High-efficiency LED backlighting', checked: includeLed, onChange: setIncludeLed },
+    { id: 'install', label: 'Gurugram / NCR on-site installation', checked: includeInstallation, onChange: setIncludeInstallation },
+  ];
+
   return (
-    <section id="calculator" className="py-24 bg-white relative border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-cyan px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-            Instant Cost Estimator
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-            Estimate Your Project Cost
-          </h2>
-          <p className="text-slate-600 text-sm mt-2">
-            Configure dimensions, materials, and lighting options to receive an instant budget estimation.
-          </p>
-        </div>
+    <section id="calculator" className="section bg-sand">
+      <div className="container-site">
+        <SectionHeader
+          eyebrow="Instant estimate"
+          title="Know your budget in seconds"
+          intro="Choose a service, enter the size and quantity, add lighting or installation, and send the estimate to us on WhatsApp for a confirmed quote."
+        />
 
-        {/* Box */}
-        <div className="max-w-4xl mx-auto bg-slate-50 p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Inputs */}
-            <div className="lg:col-span-7 space-y-5">
-              
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                  1. Select Service Type
-                </label>
-                <select
-                  value={selectedServiceId}
-                  onChange={(e) => setSelectedServiceId(e.target.value)}
-                  className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl text-slate-900 font-bold focus:outline-none focus:border-brand-cyan shadow-sm"
-                >
-                  {servicesData.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.title} (₹{s.estimatedRatePerSqFt}/sq.ft)
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                    Width (in Feet)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="999"
-                    placeholder="0"
-                    value={width}
-                    onChange={(e) => setWidth(e.target.value)}
-                    className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl text-slate-900 font-extrabold focus:outline-none focus:border-brand-cyan shadow-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                    Height (in Feet)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="999"
-                    placeholder="0"
-                    value={height}
-                    onChange={(e) => setHeight(e.target.value)}
-                    className="w-full p-3 text-xs bg-white border border-slate-200 rounded-xl text-slate-900 font-extrabold focus:outline-none focus:border-brand-cyan shadow-sm"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                  Quantity (Units)
-                </label>
-                <div className="flex items-center space-x-3">
-                  <input
-                    type="range"
-                    min="1"
-                    max="50"
-                    value={quantity}
-                    onChange={(e) => setQuantity(parseInt(e.target.value))}
-                    className="flex-1 accent-brand-cyan"
-                  />
-                  <span className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-900 font-extrabold text-xs w-12 text-center">
-                    {quantity}
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-2 pt-2 border-t border-slate-200">
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Optional Add-Ons
-                </label>
-                
-                <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200">
-                  <span className="text-xs text-slate-700 font-medium">High-Efficiency LED Backlighting</span>
-                  <input
-                    type="checkbox"
-                    checked={includeLed}
-                    onChange={(e) => setIncludeLed(e.target.checked)}
-                    className="w-4 h-4 rounded accent-brand-cyan"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200">
-                  <span className="text-xs text-slate-700 font-medium">Gurugram / NCR On-Site Installation</span>
-                  <input
-                    type="checkbox"
-                    checked={includeInstallation}
-                    onChange={(e) => setIncludeInstallation(e.target.checked)}
-                    className="w-4 h-4 rounded accent-brand-cyan"
-                  />
-                </div>
-              </div>
-
+        <Reveal className="grid overflow-hidden rounded-card border border-line bg-white shadow-soft lg:grid-cols-12">
+          {/* Inputs */}
+          <div className="space-y-7 p-6 sm:p-10 lg:col-span-7">
+            <div>
+              <label htmlFor="estimate-service" className="field-label">
+                1. Service
+              </label>
+              <select
+                id="estimate-service"
+                value={selectedServiceId}
+                onChange={(e) => setSelectedServiceId(e.target.value)}
+                className="field font-medium"
+              >
+                {servicesData.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.title} (₹{s.estimatedRatePerSqFt}/sq.ft)
+                  </option>
+                ))}
+              </select>
             </div>
 
-            {/* Output */}
-            <div className="lg:col-span-5">
-              <div className="bg-slate-900 p-6 sm:p-8 rounded-2xl text-center text-white relative">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-brand-cyan">
-                  Estimated Total Budget
-                </span>
-
-                <div className="my-4 flex flex-col items-center gap-1">
-                  <span className="text-2xl sm:text-3xl font-black text-white leading-tight break-all text-center">
-                    ₹{minEstimatedCost.toLocaleString('en-IN')}
-                  </span>
-                  <span className="text-slate-400 text-xs font-semibold">to</span>
-                  <span className="text-2xl sm:text-3xl font-black text-brand-cyan leading-tight break-all text-center">
-                    ₹{maxEstimatedCost.toLocaleString('en-IN')}
-                  </span>
-                </div>
-
-                <p className="text-[11px] text-slate-400 mb-6">
-                  Based on {totalSqFt} sq. ft. surface area @ ₹{baseRate}/sq.ft standard rate.
-                </p>
-
-                <a
-                  href={generateWhatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center space-x-2 transition-all shadow-sm"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Send Estimate to WhatsApp</span>
-                </a>
-
-                <p className="text-[10px] text-slate-500 mt-3">
-                  *Final quote will be confirmed upon vector review.
-                </p>
-
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="estimate-width" className="field-label">
+                  2. Width (ft)
+                </label>
+                <input
+                  id="estimate-width"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  max="999"
+                  placeholder="0"
+                  value={width}
+                  onChange={(e) => setWidth(e.target.value)}
+                  className="field font-semibold"
+                />
+              </div>
+              <div>
+                <label htmlFor="estimate-height" className="field-label">
+                  Height (ft)
+                </label>
+                <input
+                  id="estimate-height"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  max="999"
+                  placeholder="0"
+                  value={height}
+                  onChange={(e) => setHeight(e.target.value)}
+                  className="field font-semibold"
+                />
               </div>
             </div>
 
+            <div>
+              <label htmlFor="estimate-quantity" className="field-label">
+                3. Quantity
+              </label>
+              <div className="flex items-center gap-4">
+                <input
+                  id="estimate-quantity"
+                  type="range"
+                  min="1"
+                  max="50"
+                  value={quantity}
+                  onChange={(e) => setQuantity(parseInt(e.target.value, 10))}
+                  className="h-2 flex-1 cursor-pointer accent-[#F47738]"
+                />
+                <output
+                  htmlFor="estimate-quantity"
+                  className="w-14 rounded-xl border border-line bg-paper py-2 text-center font-display font-bold"
+                >
+                  {quantity}
+                </output>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend className="field-label">4. Optional add-ons</legend>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {addOns.map((addOn) => (
+                  <label
+                    key={addOn.id}
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-sm transition ${
+                      addOn.checked ? 'border-accent bg-accent-soft/60 text-ink' : 'border-line text-ink-soft hover:border-ink/30'
+                    }`}
+                  >
+                    <span className="font-medium">{addOn.label}</span>
+                    <input
+                      type="checkbox"
+                      checked={addOn.checked}
+                      onChange={(e) => addOn.onChange(e.target.checked)}
+                      className="h-4 w-4 shrink-0 accent-[#F47738]"
+                    />
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
-        </div>
+          {/* Result */}
+          <div className="flex flex-col justify-between bg-ink p-6 text-white sm:p-10 lg:col-span-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Estimated budget</p>
+              <p className="mt-2 text-sm text-white/70">{currentService.title}</p>
+              <p className="mt-6 break-words font-display text-4xl font-extrabold leading-tight sm:text-5xl" aria-live="polite">
+                ₹{minEstimatedCost.toLocaleString('en-IN')}
+              </p>
+              <p className="mt-1 break-words font-display text-xl font-bold text-accent sm:text-2xl">
+                to ₹{maxEstimatedCost.toLocaleString('en-IN')}
+              </p>
+              <p className="mt-6 border-t border-white/10 pt-5 text-sm text-white/60">
+                Based on {totalSqFt} sq.ft at ₹{baseRate}/sq.ft standard rate.
+              </p>
+            </div>
 
+            <div className="mt-8">
+              <a
+                href={generateWhatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary w-full"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Send estimate on WhatsApp
+              </a>
+              <p className="mt-3 text-center text-xs text-white/45">
+                Final quote is confirmed after we review your artwork.
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
