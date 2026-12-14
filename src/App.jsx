@@ -34,10 +34,7 @@ export default function App() {
         <Hero onOpenEstimate={() => handleOpenEstimate()} />
         <AboutSection />
         <VisionMissionValues />
-        <ServicesGrid 
-          onSelectService={(service) => setSelectedService(service)} 
-          onOpenEstimate={(id) => handleOpenEstimate(id)} 
-        />
+        <ServicesGrid onSelectService={(service) => setSelectedService(service)} />
         <EstimateCalculator preselectedServiceId={estimateServiceId} />
         <ContactSection />
       </main>

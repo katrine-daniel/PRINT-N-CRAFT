@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { servicesData } from '../data/servicesData';
 import { MessageSquare } from 'lucide-react';
+import { whatsappHref } from '../data/contactData';
 
 export default function EstimateCalculator({ preselectedServiceId }) {
   const [selectedServiceId, setSelectedServiceId] = useState(preselectedServiceId || servicesData[0].id);
@@ -45,7 +46,7 @@ export default function EstimateCalculator({ preselectedServiceId }) {
 
 Please share official formal quote & timeline.`;
 
-    return `https://wa.me/918826239697?text=${encodeURIComponent(text)}`;
+    return whatsappHref(text);
   };
 
   return (

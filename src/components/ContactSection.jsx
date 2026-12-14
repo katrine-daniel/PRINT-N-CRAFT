@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, Clock } from 'lucide-react';
 import { servicesData } from '../data/servicesData';
+import { contact, telHref, mailtoHref, whatsappHref } from '../data/contactData';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -22,7 +23,7 @@ export default function ContactSection() {
 - *Required Service*: ${formData.service}
 - *Details / Dimensions*: ${formData.message}`;
 
-    const whatsappUrl = `https://wa.me/918826239697?text=${encodeURIComponent(text)}`;
+    const whatsappUrl = whatsappHref(text);
     window.open(whatsappUrl, '_blank');
 
     setSubmitted(true);
@@ -63,34 +64,34 @@ export default function ContactSection() {
               
               <div className="space-y-2">
                 <a
-                  href="tel:+918826239697"
+                  href={telHref(contact.primaryPhone)}
                   className="flex items-center justify-between p-3 rounded-xl bg-sky-50 border border-sky-200 hover:border-brand-cyan text-slate-900 font-bold text-xs transition-all"
                 >
                   <div>
                     <span className="text-[10px] text-brand-cyan font-bold block">Primary Sales Line</span>
-                    <span>+91 8826239697</span>
+                    <span>{contact.primaryPhone}</span>
                   </div>
                   <Phone className="w-4 h-4 text-brand-cyan" />
                 </a>
 
                 <a
-                  href="tel:+917703967979"
+                  href={telHref(contact.secondaryPhone)}
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-cyan text-slate-900 font-bold text-xs transition-all"
                 >
                   <div>
                     <span className="text-[10px] text-slate-400 font-medium block">Secondary Line</span>
-                    <span>+91 7703967979</span>
+                    <span>{contact.secondaryPhone}</span>
                   </div>
                   <Phone className="w-4 h-4 text-brand-cyan" />
                 </a>
 
                 <a
-                  href="tel:+919654737317"
+                  href={telHref(contact.tertiaryPhone)}
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-cyan text-slate-900 font-bold text-xs transition-all"
                 >
                   <div>
                     <span className="text-[10px] text-slate-400 font-medium block">Support Line</span>
-                    <span>+91 9654737317</span>
+                    <span>{contact.tertiaryPhone}</span>
                   </div>
                   <Phone className="w-4 h-4 text-brand-cyan" />
                 </a>
@@ -106,12 +107,12 @@ export default function ContactSection() {
               
               <div className="space-y-2">
                 <a
-                  href="mailto:printncraft1@gmail.com"
+                  href={mailtoHref(contact.email)}
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-magenta text-slate-900 font-bold text-xs transition-all"
                 >
                   <div>
                     <span className="text-[10px] text-slate-400 font-medium block">Official Email</span>
-                    <span>printncraft1@gmail.com</span>
+                    <span>{contact.email}</span>
                   </div>
                   <Mail className="w-4 h-4 text-brand-magenta" />
                 </a>              </div>

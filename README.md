@@ -18,11 +18,13 @@ Marketing website for **Print N Craft**, a printing and signage manufacturer in 
 | Area | Tools |
 | --- | --- |
 | UI | React 19, Tailwind CSS 3, lucide-react icons |
-| Build | Vite 5 |
+| Build | Vite 8 |
 | Lint | oxlint |
 | Hosting | GitHub Pages (GitHub Actions) and Vercel |
 
 ## Getting started
+
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
 npm ci
@@ -37,15 +39,16 @@ npm run build     # production build into dist/
 src/
 ├── App.jsx                 # Page composition
 ├── components/             # Navbar, Hero, ServicesGrid, ServiceModal, EstimateCalculator, ...
-├── data/                   # Services, rate card, clients, portfolio content
+├── data/                   # Services, rate card, clients, portfolio and contact details
 └── utils/assetHelper.js    # Resolves public assets against the deploy base path
 public/                     # Images and PDFs served as-is
 ```
 
-Content (services, prices, clients) lives in `src/data/`, so it can be updated without touching components.
+Content (services, prices, clients) lives in `src/data/`, so it can be updated without touching components. Phone numbers, email and WhatsApp numbers are in `src/data/contactData.js`: change them there and every button and link follows.
 
 ## Deployment
 
+- **Pull requests:** `.github/workflows/ci.yml` runs lint and builds the site for both GitHub Pages and Vercel.
 - **GitHub Pages:** every push to `main` runs `.github/workflows/deploy.yml` (install → lint → build → deploy). The site is served from `/PRINT-N-CRAFT/`.
 - **Vercel:** import the repo; no settings needed. `vite.config.js` switches the base path to `/` when the `VERCEL` environment variable is present.
 

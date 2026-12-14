@@ -1,19 +1,41 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, CheckCircle2, MessageSquare, PhoneCall, Layers, ShieldCheck, Zap, ArrowRight } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetHelper';
+import { contact, telHref, whatsappHref } from '../data/contactData';
 
 export default function ServiceModal({ service, onClose, onOpenEstimate }) {
+  // Close with the Escape key while the modal is open.
+  useEffect(() => {
+    if (!service) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [service, onClose]);
+
   if (!service) return null;
 
   const whatsappMsg = `Hi Print N Craft, I am interested in your service: *${service.title}*. Please provide detailed quotation and lead time.`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-label={service.title}
+      onClick={(event) => {
+        // A click on the dimmed backdrop (not inside the card) closes the modal.
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-clean-lg relative p-6 sm:p-8">
         
         {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close"
           className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-all z-10"
         >
           <X className="w-5 h-5" />
@@ -106,7 +128,7 @@ export default function ServiceModal({ service, onClose, onOpenEstimate }) {
         {/* Action Buttons */}
         <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
           <a
-            href={`https://wa.me/918826239697?text=${encodeURIComponent(whatsappMsg)}`}
+            href={whatsappHref(whatsappMsg)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-sm"
@@ -115,11 +137,11 @@ export default function ServiceModal({ service, onClose, onOpenEstimate }) {
             <span>Inquire via WhatsApp</span>
           </a>
           <a
-            href="tel:+918826239697"
+            href={telHref(contact.primaryPhone)}
             className="w-full sm:w-auto py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center space-x-2 transition-all"
           >
             <PhoneCall className="w-4 h-4 text-brand-cyan" />
-            <span>Call +91 8826239697</span>
+            <span>Call {contact.primaryPhone}</span>
           </a>
         </div>
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { rateCardData, rateCardCategories } from '../data/rateCardData';
 import { Search, FileSpreadsheet, MessageSquare, CheckCircle2, ArrowRight } from 'lucide-react';
+import { contact, whatsappHref } from '../data/contactData';
 
 export default function RateCardSection({ onOpenEstimate }) {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -23,7 +24,7 @@ export default function RateCardSection({ onOpenEstimate }) {
 - *Listed Rate*: ${item.rateText || `₹${item.rate} ${item.unit}`}
 
 Please provide availability & formal quotation.`;
-    return `https://wa.me/917703967979?text=${encodeURIComponent(text)}`;
+    return whatsappHref(text, contact.rateCardWhatsapp);
   };
 
   return (
