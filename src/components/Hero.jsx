@@ -1,105 +1,127 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, PhoneCall } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetHelper';
 import { contact, telHref } from '../data/contactData';
+import { stats } from '../data/siteData';
+import { servicesData } from '../data/servicesData';
+
+// The four process colours of print, used as a small brand detail.
+const cmyk = ['#00A3E0', '#E6007E', '#FFD400', '#202020'];
 
 export default function Hero({ onOpenEstimate }) {
   return (
-    <section id="hero" className="relative pt-28 pb-12 md:pt-36 md:pb-16 bg-white border-b border-slate-100 overflow-hidden">
+    <section id="hero" className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
+      {/* Soft sand panel behind the image column */}
+      <div
+        className="absolute inset-y-0 right-0 hidden w-[38%] rounded-bl-[4rem] bg-sand lg:block"
+        aria-hidden="true"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[440px]">
-
-          {/* Left Text & Details Content */}
-          <div className="lg:col-span-7 space-y-6">
-
-            {/* Top Pill Badge */}
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-100/90 backdrop-blur-sm border border-slate-200 text-xs font-semibold text-slate-700">
-              <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
-              <span>Gurugram's Premier Printing & Signage Hub <span className="text-[10px] text-slate-500 font-normal ml-0.5">Since 2012</span></span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15] max-w-2xl">
-              Transforming Ideas Into <br />
-              <span className="text-brand-cyan">Vibrant Brand Reality</span>
-            </h1>
-
-            {/* Paragraph */}
-            <p className="text-base sm:text-lg text-slate-700 max-w-xl font-normal leading-relaxed">
-              From <span className="text-slate-900 font-semibold">3D LED Channel Letters</span> and <span className="text-slate-900 font-semibold">Neon Signages</span> to <span className="text-slate-900 font-semibold">Laser Cutting, CNC Carving, ACP Facades</span>, and <span className="text-slate-900 font-semibold">Custom Corporate Gifts</span>.
-            </p>
-
-            {/* Bullets */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 max-w-xl">
-              {[
-                '100% In-House Production Unit',
-                'Fast Turnaround & Delivery',
-                'Premium Grade SS 304 & Acrylic',
-                'Competitive Wholesale Pricing'
-              ].map((item, idx) => (
-                <div key={idx} className="flex items-center space-x-2 text-xs font-semibold text-slate-800 bg-white p-2 rounded-lg border border-slate-200/80 shadow-xs">
-                  <CheckCircle2 className="w-4 h-4 text-brand-cyan shrink-0" />
-                  <span>{item}</span>
-                </div>
+      <div className="container-site relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Copy */}
+        <div className="lg:col-span-6 xl:col-span-6">
+          <p className="reveal is-visible inline-flex items-center gap-3 rounded-full border border-line bg-white py-1.5 pl-2 pr-4 text-xs font-medium text-ink-soft sm:text-sm">
+            <span className="flex gap-1" aria-hidden="true">
+              {cmyk.map((colour) => (
+                <span key={colour} className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: colour }} />
               ))}
-            </div>
+            </span>
+            Printing &amp; signage studio in Gurugram, since 2012
+          </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-3">
-              <button
-                onClick={onOpenEstimate}
-                className="px-6 py-3.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-brand-cyan transition-all flex items-center space-x-2 shadow-md hover:-translate-y-0.5"
+          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.04] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]">
+            Your Ideas.
+            <br />
+            <span className="relative inline-block">
+              Beautifully
+              <svg
+                className="absolute -bottom-2 left-0 h-3 w-full text-accent sm:-bottom-3"
+                viewBox="0 0 300 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
               >
-                <span>Calculate Project Price</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <path d="M2 9C60 3 140 2 298 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none" />
+              </svg>
+            </span>{' '}
+            Printed.
+          </h1>
 
-              <a
-                href="#services"
-                className="px-5 py-3.5 rounded-xl font-bold text-xs text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all hover:-translate-y-0.5"
-              >
-                Explore Services
-              </a>
-              <a
-                href={telHref(contact.primaryPhone)}
-                className="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-brand-cyan hover:bg-brand-cyan hover:text-white transition-all flex items-center space-x-2 text-xs font-bold shadow-sm hover:-translate-y-0.5"
-                title={`Call ${contact.primaryPhone}`}
-              >
-                <PhoneCall className="w-4 h-4" />
-                <span>{contact.primaryPhone}</span>
-              </a>
-            </div>
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+            From 3D LED channel letters and neon signs to laser-cut jali, ACP facades, flex and vinyl prints and
+            corporate gifts, we design, produce and install everything in our own workshop.
+          </p>
 
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#services" className="btn-primary">
+              Explore Our Services
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <button type="button" onClick={onOpenEstimate} className="btn-outline">
+              Get a Quote
+            </button>
           </div>
 
-          {/* Right Side Pure White Background Artisan Illustration - Merges 100% Seamlessly */}
-          <div className="lg:col-span-5 hidden lg:block relative z-10">
-            <img
-              src={getAssetUrl('clean_artisan_hero.jpg')}
-              alt="Print N Craft Artisan Workshop"
-              className="w-full h-auto object-contain max-h-[480px] ml-auto drop-shadow-xs"
-            />
-          </div>
+          <a
+            href={telHref(contact.primaryPhone)}
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+          >
+            <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+            Prefer to talk? Call <span className="font-semibold text-ink">{contact.primaryPhone}</span>
+          </a>
 
+          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-8">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col">
+                <dt className="order-2 mt-1 text-xs leading-snug text-ink-muted sm:text-sm">{stat.label}</dt>
+                <dd className="font-display text-2xl font-extrabold text-ink sm:text-3xl">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Metrics Row - Placed after text below */}
-        <div className="pt-8 mt-8 border-t border-slate-100 grid grid-cols-3 gap-6 sm:gap-10 max-w-xl relative z-10">
-          <div>
-            <p className="text-2xl sm:text-3xl font-black text-slate-900 font-sans">12+</p>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">Years Excellence (2012)</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-black text-brand-cyan font-sans">50000+</p>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">Projects Delivered</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-black text-brand-magenta font-sans">50+</p>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">Enterprise Clients</p>
+        {/* Image composition */}
+        <div className="relative lg:col-span-6 xl:col-span-6">
+          <div className="relative mx-auto grid max-w-xl grid-cols-6 grid-rows-6 gap-3 sm:gap-4 lg:ml-auto lg:mr-0">
+            <figure className="col-span-4 row-span-6 overflow-hidden rounded-card bg-sand shadow-lift">
+              <img
+                src={getAssetUrl('led_channel.png')}
+                alt="Illuminated 3D channel-letter sign on a shop front at dusk"
+                width="1024"
+                height="1024"
+                fetchPriority="high"
+                className="aspect-[4/5] h-full w-full object-cover"
+              />
+            </figure>
+            <figure className="col-span-2 row-span-3 overflow-hidden rounded-card bg-sand shadow-soft">
+              <img
+                src={getAssetUrl('ss_letters.png')}
+                alt="Backlit gold stainless-steel letters on a stone reception wall"
+                width="1024"
+                height="1024"
+                className="h-full w-full object-cover"
+              />
+            </figure>
+            <figure className="col-span-2 row-span-3 overflow-hidden rounded-card bg-sand shadow-soft">
+              <img
+                src={getAssetUrl('custom_gifts.png')}
+                alt="Branded mugs, T-shirt, crystal awards and keychains"
+                width="1024"
+                height="1024"
+                className="h-full w-full object-cover"
+              />
+            </figure>
+
+            <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-lift sm:left-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft font-display text-sm font-extrabold text-accent">
+                {servicesData.length}
+              </span>
+              <span className="text-sm leading-tight">
+                <span className="block font-semibold text-ink">Services under one roof</span>
+                <span className="text-ink-muted">Design to installation</span>
+              </span>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
   );
