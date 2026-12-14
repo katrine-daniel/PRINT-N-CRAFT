@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Menu, X, ChevronRight } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetHelper';
+import { contact, telHref, whatsappHref } from '../data/contactData';
 
 const WhatsAppIcon = ({ className = "w-4 h-4" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -103,14 +104,14 @@ export default function Navbar({ onOpenEstimate }) {
             </button>
             
             <a
-              href="https://wa.me/918826239697?text=Hi%20Print%20N%20Craft,%20I%20want%20to%20inquire%20about%20printing/signage%20services."
+              href={whatsappHref('Hi Print N Craft, I want to inquire about printing/signage services.')}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 border border-slate-200 transition-all flex items-center space-x-1.5"
-              title="Chat on WhatsApp +91 8826239697"
+              title={`Chat on WhatsApp ${contact.primaryPhone}`}
             >
               <WhatsAppIcon className="w-4 h-4 text-emerald-600 fill-current" />
-              <span className="text-xs font-bold hidden xl:inline">+91 8826239697</span>
+              <span className="text-xs font-bold hidden xl:inline">{contact.primaryPhone}</span>
             </a>
           </div>
 
@@ -152,11 +153,11 @@ export default function Navbar({ onOpenEstimate }) {
               Calculate Quote Now
             </button>
             <a
-              href="tel:+918826239697"
+              href={telHref(contact.primaryPhone)}
               className="w-full py-2.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center space-x-2"
             >
               <Phone className="w-4 h-4 text-brand-cyan" />
-              <span>Call: +91 8826239697</span>
+              <span>Call: {contact.primaryPhone}</span>
             </a>
           </div>
         </div>

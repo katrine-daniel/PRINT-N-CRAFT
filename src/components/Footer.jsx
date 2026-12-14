@@ -1,5 +1,6 @@
 import React from 'react';
 import { getAssetUrl } from '../utils/assetHelper';
+import { contact, telHref, mailtoHref } from '../data/contactData';
 
 const InstagramIcon = ({ className = "w-4 h-4" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -134,21 +135,21 @@ export default function Footer() {
           <div>
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 font-sans">Contact Direct</h4>
             <div className="space-y-3 text-xs">
-              <a href="tel:+918826239697" className="block hover:text-brand-cyan transition-colors font-semibold text-slate-900">
+              <a href={telHref(contact.primaryPhone)} className="block hover:text-brand-cyan transition-colors font-semibold text-slate-900">
                 <span className="text-[10px] text-brand-cyan block">Primary Helpline:</span>
-                +91 8826239697
+                {contact.primaryPhone}
               </a>
-              <a href="tel:+917703967979" className="block hover:text-brand-cyan transition-colors text-slate-600">
+              <a href={telHref(contact.secondaryPhone)} className="block hover:text-brand-cyan transition-colors text-slate-600">
                 <span className="text-[10px] text-slate-400 block">Helpline 2:</span>
-                +91 7703967979
+                {contact.secondaryPhone}
               </a>
-              <a href="tel:+919654737317" className="block hover:text-brand-cyan transition-colors text-slate-600">
+              <a href={telHref(contact.tertiaryPhone)} className="block hover:text-brand-cyan transition-colors text-slate-600">
                 <span className="text-[10px] text-slate-400 block">Helpline 3:</span>
-                +91 9654737317
+                {contact.tertiaryPhone}
               </a>
-              <a href="mailto:printncraft1@gmail.com" className="block hover:text-brand-cyan transition-colors text-slate-600">
+              <a href={mailtoHref(contact.email)} className="block hover:text-brand-cyan transition-colors text-slate-600">
                 <span className="text-[10px] text-slate-400 block">Email:</span>
-                printncraft1@gmail.com
+                {contact.email}
               </a>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, PhoneCall } from 'lucide-react';
 import { getAssetUrl } from '../utils/assetHelper';
+import { contact, telHref } from '../data/contactData';
 
 export default function Hero({ onOpenEstimate }) {
   return (
@@ -61,12 +62,12 @@ export default function Hero({ onOpenEstimate }) {
                 Explore Services
               </a>
               <a
-                href="tel:+918826239697"
+                href={telHref(contact.primaryPhone)}
                 className="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-brand-cyan hover:bg-brand-cyan hover:text-white transition-all flex items-center space-x-2 text-xs font-bold shadow-sm hover:-translate-y-0.5"
-                title="Call +91 8826239697"
+                title={`Call ${contact.primaryPhone}`}
               >
                 <PhoneCall className="w-4 h-4" />
-                <span>+91 8826239697</span>
+                <span>{contact.primaryPhone}</span>
               </a>
             </div>
 

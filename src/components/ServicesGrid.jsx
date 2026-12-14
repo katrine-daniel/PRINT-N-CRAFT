@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { servicesData } from '../data/servicesData';
 import { clientsData } from '../data/clientsData';
+import { whatsappHref } from '../data/contactData';
 import { 
   Zap, Sun, Printer, Layers, Scissors, Cpu, 
   Shield, Building, Bookmark, Gift, Sparkles, Maximize, 
@@ -355,7 +356,7 @@ export default function ServicesGrid({ onSelectService, onOpenEstimate }) {
                 </div>
               </div>
               <a
-                href="https://wa.me/918826239697?text=Hi%20Print%20N%20Craft,%20we%20want%20to%20partner%20for%20corporate%20branding%20and%20signage."
+                href={whatsappHref('Hi Print N Craft, we want to partner for corporate branding and signage.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-lg bg-slate-900 text-white font-bold text-xs hover:bg-brand-cyan transition-all shrink-0"
